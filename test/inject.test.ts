@@ -74,6 +74,13 @@ describe("formatUserEdits", () => {
     expect(text).toContain("HEAD moved from aaaaaaa to no HEAD");
   });
 
+  it("states that no files changed when only HEAD moved", () => {
+    const text = formatUserEdits({ kind: "head", root: "/repo", headChange: { from: null, to: "b".repeat(40) } });
+
+    expect(text).toContain("No files changed after the previous turn ended.");
+    expect(text).not.toContain("These files changed");
+  });
+
   it("formats a file list with the omitted count", () => {
     const text = formatUserEdits({
       kind: "files",

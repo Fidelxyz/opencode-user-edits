@@ -42,7 +42,9 @@ export function formatUserEdits(edits: UserEdits): string {
     lines.push(`HEAD moved from ${shortCommitHash(edits.headChange.from)} to ${shortCommitHash(edits.headChange.to)}`);
   }
 
-  if (edits.kind !== "head") {
+  if (edits.kind === "head") {
+    lines.push("No files changed after the previous turn ended.");
+  } else {
     lines.push("These files changed after the previous turn ended:");
 
     if (edits.kind === "patch") {
